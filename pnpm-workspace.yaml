@@ -2,3 +2,9 @@ allowBuilds:
   # esbuild (Astro/Vite bundling) and workerd (wrangler's local runtime) ship native binaries.
   esbuild: true
   workerd: true
+overrides:
+  # rolldown's wasm binding pulls @emnapi/runtime 2.0.0-beta.2, which pnpm then
+  # hands to @astrojs/astro2tsx as its peer next to @emnapi/core 1.11.3: astro
+  # check crashes on the mismatch (setLastError is not a function).
+  '@emnapi/core': 1.11.3
+  '@emnapi/runtime': 1.11.3
