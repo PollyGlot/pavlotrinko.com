@@ -6,7 +6,9 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 5 1,15 * *"
+      timezone: Europe/Paris
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
@@ -20,7 +22,9 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 5 1,15 * *"
+      timezone: Europe/Paris
     cooldown:
       default-days: 7
     groups:
