@@ -20,6 +20,11 @@
   "html": {
     "experimentalFullSupportEnabled": true
   },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    }
+  },
   "linter": {
     "rules": {
       "preset": "recommended"

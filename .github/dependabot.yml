@@ -14,7 +14,7 @@ updates:
     open-pull-requests-limit: 5
     groups:
       astro:
-        patterns: ['astro', '@astrojs/*']
+        patterns: ["astro", "@astrojs/*"]
         update-types: [minor, patch]
       dev-tools:
         dependency-type: development
@@ -29,4 +29,4 @@ updates:
       default-days: 7
     groups:
       actions:
-        patterns: ['*']
+        patterns: ["*"]
