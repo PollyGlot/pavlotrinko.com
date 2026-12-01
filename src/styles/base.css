@@ -313,13 +313,9 @@ main > .section {
   font-size: 1.0625rem;
 }
 
-.badge,
-.todo {
+.badge {
   font-size: 0.8125rem;
   color: var(--doux);
-}
-
-.badge {
   margin-left: 1ch;
   font-weight: 400;
 }
