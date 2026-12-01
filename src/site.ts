@@ -3,11 +3,9 @@ export const site = {
   author: 'Pavlo Trinko',
   handle: 'PollyGlot',
   github: 'https://github.com/PollyGlot',
-  // TODO(contact): adresse publique à choisir (alias dédié au site, pas l'adresse
-  // personnelle). Tant qu'elle vaut null, la page contact affiche un texte d'attente.
-  contactEmail: null as string | null,
-  // Les réseaux, dans l'ordre d'affichage. LinkedIn sert aussi de contact tant
-  // qu'il n'y a pas d'adresse publique.
+  // Alias Cloudflare Email Routing vers la boîte personnelle, qui ne se publie pas.
+  contactEmail: 'pavlo@pavlotrinko.com',
+  // Les réseaux, dans l'ordre d'affichage.
   social: [
     {
       name: 'GitHub',

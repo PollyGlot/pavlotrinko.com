@@ -15,15 +15,9 @@ const t = useTranslations(lang)
 <BaseLayout lang={lang} title={t('contact.title')} path="contact/">
   <h1>{t('contact.title')}</h1>
   <p>{t('contact.cta')}</p>
-  {
-    site.contactEmail ? (
-      <p>
-        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
-      </p>
-    ) : (
-      <p class="todo">{t('contact.pending')}</p>
-    )
-  }
+  <p>
+    <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+  </p>
   <p>{t('contact.social')}</p>
   <SocialLinks lang={lang} handles />
 </BaseLayout>
