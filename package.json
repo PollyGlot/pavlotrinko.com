@@ -28,6 +28,6 @@
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.8",
     "typescript": "^6.0.3",
-    "wrangler": "^4.166.0"
+    "wrangler": "^4.167.0"
   }
 }
