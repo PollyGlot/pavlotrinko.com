@@ -4,7 +4,7 @@ export const site = {
   handle: 'PollyGlot',
   github: 'https://github.com/PollyGlot',
   // Alias Cloudflare Email Routing vers la boîte personnelle, qui ne se publie pas.
-  contactEmail: 'pavlo@pavlotrinko.com',
+  contactEmail: 'hello@pavlotrinko.com',
   // Les réseaux, dans l'ordre d'affichage.
   social: [
     {
