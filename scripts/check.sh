@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # La porte du projet, la même en local et en CI : lint/format, typecheck, build,
-# le moins cher d'abord, avec la durée de chaque étape.
+# puis le déploiement à blanc (config Cloudflare validée, rien d'envoyé), le
+# moins cher d'abord, avec la durée de chaque étape.
 # Dernière ligne : `check: OK` ou `check: FAILED at step "<step>"`.
 # Usage : pnpm check           (porte complète)
-#         pnpm check --fast    (saute le build : boucle de travail, la porte
-#                               complète reste due avant de pousser)
+#         pnpm check --fast    (saute build et déploiement à blanc : boucle
+#                               de travail, la porte complète reste due
+#                               avant de pousser)
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -33,6 +35,9 @@ run_step() {
 run_step lint pnpm exec biome ci .
 run_step typecheck pnpm exec astro check
 if [ $fast = 0 ]; then
-  run_step build pnpm exec astro build
+  # `cf build` lance `astro build` (dist/ reste en place pour la preuve et
+  # `pnpm preview`) puis écrit la Build Output dans .cloudflare/output.
+  run_step build pnpm exec cf build
+  run_step deploy-dry-run pnpm exec cf deploy --prebuilt --dry-run
 fi
 echo "check: OK"

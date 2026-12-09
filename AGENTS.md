@@ -3,8 +3,10 @@
 Site personnel de Pavlo Trinko (signé PollyGlot, jamais « Paul ») : vitrine de
 projets, articles longs et notes courtes, en français et en anglais. Astro
 statique + MDX, servi par Cloudflare Workers (assets statiques, Worker
-`pavlotrinko`). Produit, audience et principes : `PRODUCT.md`. Le design n'est
-pas encore décidé : `src/styles/base.css` est volontairement neutre.
+`pavlotrinko`), configuré par `cloudflare.config.ts` et déployé par le CLI
+Cloudflare `cf` ; aucune commande du dépôt n'utilise wrangler. Produit,
+audience et principes : `PRODUCT.md`. Le design n'est pas encore décidé :
+`src/styles/base.css` est volontairement neutre.
 
 ## Glossaire
 
@@ -21,16 +23,19 @@ pas encore décidé : `src/styles/base.css` est volontairement neutre.
   si plusieurs agents tournent).
 - Publier une note : un fichier `src/content/notes/<lang>/<slug>.mdx`, numéro
   suivant, puis push. Pas de CMS.
-- Déployer : la CI, sur push de `main` (`wrangler deploy`). Jamais à la main
-  depuis un agent ; `pnpm exec wrangler deploy --dry-run` pour vérifier la config.
+- Déployer : la CI, sur push de `main` (`cf build` puis `cf deploy --prebuilt`).
+  Jamais à la main depuis un agent ; la porte complète vérifie déjà la config
+  par `cf deploy --prebuilt --dry-run`.
 
 ## Vérifier
 
 La porte est `pnpm check` (`scripts/check.sh`) : Biome (`biome ci`), `astro
-check`, `astro build`, le moins cher d'abord, durée par étape, dernière ligne
-`check: OK` ou `check: FAILED at step "<étape>"` avec la commande à relancer.
-`pnpm check --fast` saute le build pendant le travail ; la porte complète passe
-avant de pousser. La CI (`.github/workflows/ci.yml`) appelle la même commande.
+check`, `cf build` (qui lance `astro build`), `cf deploy --prebuilt --dry-run`
+(config Cloudflare validée, rien d'envoyé), le moins cher d'abord, durée par
+étape, dernière ligne `check: OK` ou `check: FAILED at step "<étape>"` avec la
+commande à relancer. `pnpm check --fast` saute build et déploiement à blanc
+pendant le travail ; la porte complète passe avant de pousser. La CI
+(`.github/workflows/ci.yml`) appelle la même commande.
 `pnpm format` applique les correctifs sûrs de Biome. Un changement visible se
 prouve sur les pages générées dans `dist/` (ou `pnpm preview`) dans les deux
 langues, pas par le seul build.
@@ -62,12 +67,12 @@ langues, pas par le seul build.
   sélecteur de langue, les hreflang et le sitemap apparient les pages par slug.
 - **`trailingSlash: 'always'`** : un fichier (`rss.xml`) se lie par `feedUrl()`,
   pas par `localeUrl()`, qui ajouterait un `/` final.
-- **Dépôt public : runners hébergés, jamais self-hosted.** Pas d'`account_id`
-  dans `wrangler.jsonc` : la CI lit les secrets `CLOUDFLARE_API_TOKEN` et
+- **Dépôt public : runners hébergés, jamais self-hosted.** Pas d'`accountId`
+  dans `cloudflare.config.ts` : la CI lit les secrets `CLOUDFLARE_API_TOKEN` et
   `CLOUDFLARE_ACCOUNT_ID`.
 - **Rien d'inventé** (`PRODUCT.md`) : ni témoignage, ni client, ni chiffre ; une
   entrée d'exemple porte `placeholder: true` ou un `TODO(content)`.
-  `grep -rn "TODO(" src astro.config.ts wrangler.jsonc` liste ce qui reste à faire.
+  `grep -rn "TODO(" src astro.config.ts cloudflare.config.ts` liste ce qui reste à faire.
 
 ## Goût
 

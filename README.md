@@ -14,5 +14,6 @@ Content lives in `src/content/{posts,notes,projects}/{fr,en}/`. A translation
 is the file with the same name in the other language folder.
 
 CI (`.github/workflows/ci.yml`) runs `pnpm check` on every pull request and
-push, and deploys `main` with `wrangler deploy`. It needs two repository
-secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+push, and deploys `main` with the Cloudflare CLI (`cf build`, then
+`cf deploy --prebuilt`). It needs two repository secrets:
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.

@@ -7,7 +7,9 @@
       "Bash(pnpm build)",
       "Bash(pnpm format)",
       "Bash(pnpm exec astro check)",
-      "Bash(pnpm exec wrangler deploy --dry-run)"
+      "Bash(pnpm exec cf build)",
+      "Bash(pnpm exec cf deploy --dry-run)",
+      "Bash(pnpm exec cf deploy --prebuilt --dry-run)"
     ]
   }
 }
