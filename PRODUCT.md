@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro (static output) with MDX content collections, served from Cloudflare Workers (static assets). Deploy through CI on the self-hosted runner, then `wrangler deploy`. Domain: `pavlotrinko.com` (to be bought on Cloudflare Registrar).
+Astro (static output) with MDX content collections, served from Cloudflare Workers (static assets). Deploy through CI on GitHub-hosted runners, with the Cloudflare CLI (`cf deploy`). Domain: `pavlotrinko.com` (to be bought on Cloudflare Registrar).
 
 ## Users
 

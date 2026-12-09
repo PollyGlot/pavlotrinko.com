@@ -1,4 +1,4 @@
-# Lu par Workers Static Assets (Worker sans script, voir wrangler.jsonc) ; Astro
+# Lu par Workers Static Assets (Worker sans script, voir cloudflare.config.ts) ; Astro
 # copie ce fichier tel quel dans dist/. Les règles qui correspondent à une URL
 # se cumulent : un asset de /_astro/ reçoit aussi les en-têtes de /*.
 
