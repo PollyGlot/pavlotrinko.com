@@ -3,15 +3,6 @@ allowBuilds:
   # cf depends on) ship native binaries.
   esbuild: true
   workerd: true
-# cf 1.0.0 went GA on 2026-12-08, too recent for pnpm's default
-# minimumReleaseAge, which resolved the older 0.15 release instead. Exact
-# versions, so later updates still wait out the delay.
-minimumReleaseAgeExclude:
-  - "@cloudflare/build-output-utils@1.0.0"
-  - "@cloudflare/config@1.0.0"
-  - "@cloudflare/runtime-types@1.0.0"
-  - cf@1.0.0
-  - miniflare@5.20261207.0
 overrides:
   # rolldown's wasm binding pulls @emnapi/runtime 2.0.0-beta.2, which pnpm then
   # hands to @astrojs/astro2tsx as its peer next to @emnapi/core 1.11.3: astro
